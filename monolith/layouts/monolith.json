@@ -1,0 +1,217 @@
+{
+  "id": "root",
+  "type": "row",
+  "titlebar": "none",
+  "traffic_lights": [
+    14,
+    12
+  ],
+  "preview": "layouts/monolith.svg",
+  "background": "#d3d6ce",
+  "ui_font": "Spline Sans Mono",
+  "terminal_padding": [
+    10,
+    8
+  ],
+  "colors": {
+    "background": "#000000",
+    "canvas": "#c7cbc1",
+    "chrome": "#1a1c18",
+    "surface": "#1a1c18",
+    "popover": "#1a1c18",
+    "raised": "#262923",
+    "selected": "#2b2f45",
+    "hover": "#22251f",
+    "border": "#33372f",
+    "input": "#4a4f46",
+    "accent": "#7b8cff",
+    "accent_foreground": "#000000",
+    "solid": "#d3d6ce",
+    "solid_foreground": "#111310",
+    "working": "#7b8cff",
+    "blocked": "#ff5a1f",
+    "done": "#2fc2a2",
+    "idle": "#8d9288"
+  },
+  "divider": {
+    "width": 1,
+    "color": "#a9ada3",
+    "hover": "#1f3dff"
+  },
+  "children": [
+    {
+      "id": "sidebar",
+      "type": "column",
+      "size": {
+        "px": 208
+      },
+      "min": 76,
+      "max": 420,
+      "children": [
+        {
+          "id": "sidebar-top",
+          "type": "block",
+          "size": {
+            "px": 38
+          },
+          "window_drag": true,
+          "content": {
+            "mod": "monolith-frame",
+            "props": {
+              "part": "top"
+            }
+          }
+        },
+        {
+          "id": "spaces",
+          "type": "block",
+          "size": {
+            "weight": 1
+          },
+          "min": 80,
+          "content": {
+            "mod": "monolith-spaces"
+          }
+        },
+        {
+          "id": "agents",
+          "type": "block",
+          "size": {
+            "weight": 1
+          },
+          "min": 80,
+          "content": {
+            "mod": "monolith-agents"
+          }
+        },
+        {
+          "id": "sidebar-footer",
+          "type": "block",
+          "size": {
+            "px": 40
+          },
+          "content": {
+            "mod": "monolith-frame",
+            "props": {
+              "part": "footer"
+            }
+          }
+        }
+      ],
+      "resizable": false,
+      "background": "#d3d6ce"
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "size": {
+        "weight": 1
+      },
+      "resizable": false,
+      "children": [
+        {
+          "id": "tabs",
+          "type": "block",
+          "size": {
+            "px": 36
+          },
+          "window_drag": true,
+          "content": {
+            "mod": "monolith-tabs"
+          }
+        },
+        {
+          "id": "work-body",
+          "type": "row",
+          "gap": 8,
+          "padding": 8,
+          "divider": {
+            "width": 1,
+            "color": "#00000000",
+            "hover": "#1f3dff"
+          },
+          "children": [
+            {
+              "id": "main",
+              "type": "block",
+              "content": {
+                "tab": "active",
+                "pane": {
+                  "gap": 8,
+                  "radius": 4,
+                  "background": "background",
+                  "border": {
+                    "width": 2,
+                    "color": "#a9ada3"
+                  },
+                  "focus": {
+                    "width": 2,
+                    "color": "#1f3dff"
+                  },
+                  "header": {
+                    "content": {
+                      "mod": "monolith-pane"
+                    },
+                    "height": 24,
+                    "position": "top",
+                    "reveal": "always"
+                  },
+                  "lone": true
+                }
+              }
+            },
+            {
+              "id": "panel",
+              "type": "column",
+              "size": {
+                "px": 360
+              },
+              "min": 260,
+              "max": 900,
+              "hidden": true,
+              "border": {
+                "width": 2,
+                "color": "#a9ada3"
+              },
+              "children": [
+                {
+                  "id": "panel-body",
+                  "type": "stack",
+                  "active": "files",
+                  "children": [
+                    {
+                      "id": "files",
+                      "type": "block",
+                      "content": {
+                        "mod": "files"
+                      }
+                    },
+                    {
+                      "id": "changes",
+                      "type": "block",
+                      "content": {
+                        "mod": "changes"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "radius": 4
+            }
+          ],
+          "background": "#c7cbc1"
+        },
+        {
+          "id": "status",
+          "type": "block",
+          "size": {
+            "px": 24
+          },
+          "content": {
+            "mod": "monolith-status"
+          }
+        }
+      ]
+    }
+  ]
+}

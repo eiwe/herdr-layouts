@@ -15,9 +15,15 @@ mockups, layouts and mods were designed and written together.
 
 | Folder | Inspired by | What it is | State |
 |---|---|---|---|
+| [`braille/`](braille/RECIPE.md) | Terminal multiplexers such as tmux | Black terminal, one teal accent, box-drawing rules and a braille spinner; a 188 px sidebar | Built |
 | [`bridge/`](bridge/RECIPE.md) | LCARS, the console style from Star Trek | Starship console: colored elbows, rails and pill buttons | Built |
 | [`bunker/`](bunker/RECIPE.md) | The terminal screens in the TV series Silo | Bunker terminal: grey-green housing, green phosphor screens, DOS menus | Built |
+| [`monolith/`](monolith/RECIPE.md) | Industrial hardware and its control panels | Concrete-grey frame, black terminal cards, heavy section rules and three-bar state meters | Built |
 | [`romulus/`](romulus/RECIPE.md) | The ship consoles in the film Alien: Romulus | Ship console: amber screens, orange command keys, boxed digits, a wake-up sequence | Built |
+
+### Braille
+
+![Braille layout: a narrow black sidebar lists spaces on tree lines and agents with one-character status marks, beside a terminal pane with a tmux-style tab bar and status line](braille/preview.png)
 
 ### Bridge
 
@@ -26,6 +32,10 @@ mockups, layouts and mods were designed and written together.
 ### Bunker
 
 ![Bunker layout: a grey-green housing holds green phosphor panels for spaces, the agent log and two terminal panes, with an alert banner on top](bunker/preview.png)
+
+### Monolith
+
+![Monolith layout: a light grey frame with bold black section rules holds the spaces and agents lists, segmented tab keys and a black terminal card with a blue focus border](monolith/preview.png)
 
 ### Romulus
 
@@ -79,6 +89,9 @@ The look they were designed with:
   License 1.1; see the `OFL.txt` beside each.
 - Barlow Semi Condensed (`bridge/mods/bridge-frame/fonts/`) is licensed under
   the SIL Open Font License 1.1; see `OFL-Barlow.txt` beside it.
+- IBM Plex Mono (`braille/mods/braille-frame/fonts/`) and Spline Sans Mono
+  (`monolith/mods/monolith-frame/fonts/`) are licensed under the SIL Open Font
+  License 1.1; see the `OFL-*.txt` beside them.
 - Share Tech Mono and Barlow Semi Condensed (`romulus/mods/romulus-frame/fonts/`)
   are licensed under the SIL Open Font License 1.1; see the `OFL-*.txt` beside them.
 - The bridge look is inspired by LCARS, the console style from Star Trek; the bunker look is inspired
