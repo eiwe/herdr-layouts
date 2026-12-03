@@ -380,14 +380,13 @@ export default class Spaces extends View {
     });
   }
 
-  // Only what's unusual, after the name: "herdr · spike ↑2 ↓1". The repo or branch goes
-  // when the name already says it (a worktree is named after its branch), and master/main go.
-  gitTail(g, tree, name) {
+  // Only what's unusual, after the name: "spike ↑2 ↓1". The repo (where the space's
+  // terminal is) is left out. The branch goes when the name already says it (a worktree
+  // is named after its branch), and master/main go.
+  gitTail(g, _tree, name) {
     const raw = g.branch ?? "detached";
     const same = (a) => a.toLowerCase() === name.toLowerCase();
-    const branch = same(raw) || raw === "master" || raw === "main" ? "" : raw;
-    const repo = tree || same(g.name) ? "" : g.name;
-    const where = [repo, branch].filter(Boolean).join(" · ");
+    const where = same(raw) || raw === "master" || raw === "main" ? "" : raw;
     return h_flex().flex_1().min_w(0).gap(4).items_center().text_size(10).text_color(C.mut)
       .child(div().min_w(0).truncate().child(where))
       .when(g.ahead > 0, (el) => el.child(div().flex_none().text_color(C.acc).child(`↑${g.ahead}`)))
@@ -442,7 +441,7 @@ export default class Spaces extends View {
       .child(div().flex_none().text_color(C.line).child(tree ? "│" : last ? "└" : "├"))
       .when(Boolean(tree), (el) => el.child(div().flex_none().text_color(C.line).child("└")))
       .child(mark(w.status))
-      .child(div().flex_shrink(0).max_w(tree ? 96 : 110).truncate().text_color(on ? C.acc : C.text).child(w.name))
+      .child(div().min_w(0).truncate().text_color(on ? C.acc : C.text).child(w.name))
       .child(g ? this.gitTail(g, tree, w.name) : div().flex_1())
       .child(div().flex_none().text_size(10).text_color(C.mut).child(String(i + 1)));
   }

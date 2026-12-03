@@ -25,8 +25,10 @@ and colors.
   - Spaces: a rule head `── spaces ─── 11 +`. Each machine is a header line:
     `▾`/`▸` to fold, its name, `up` or its state, and `+` for a new space.
     Spaces are 18 px rows: a tree character (`├`, `└` on the last, `│ └` for
-    a worktree), the mark, the name, git ahead/behind and changes, and the
-    space's number. The shown space has a teal name inside a 1 px teal
+    a worktree), the mark, the name, the git branch when it isn't main or
+    master, git ahead/behind and changes, and the space's number. The name
+    takes the row's width and is cut only when the row is full; the branch
+    is cut first. The shown space has a teal name inside a 1 px teal
     outline, like the focused pane's border.
   - Agents: a rule head `── agents ─── 12` with a sort button. Agents group
     under lowercase headers in their state's color, `blocked (1)`, `done (3)`,
